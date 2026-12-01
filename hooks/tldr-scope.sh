@@ -72,7 +72,15 @@ save() {
     echo "level must be lite, tight or ultra" >&2
     return 2
   fi
-  mkdir -p "$(dirname -- "$target")" || return 1
+  # A cloned repo can ship the flag, or its .claude folder, as a symlink.
+  # Writing through it would overwrite a file outside the project, so refuse.
+  target_dir=$(dirname -- "$target")
+  if [ -L "$target" ] || [ -L "$target_dir" ]; then
+    echo "tldr: refusing to write, $target or its folder is a symlink" >&2
+    return 1
+  fi
+  mkdir -p "$target_dir" || return 1
+  rm -f "$target" || return 1
   printf '%s\n' "$level" > "$target" || return 1
   echo "tldr: saved \"$level\" to $target"
 }

@@ -52,4 +52,11 @@ check "untrusted flag content does not turn tldr on" lacks "TLDR MODE IS ON" "$o
 sh "$script" set machine loud >/dev/null 2>&1
 check "invalid level is rejected" has "2" "$?"
 
+echo keep > "$tmp/victim"
+rm -f "$CLAUDE_PROJECT_DIR/.claude/.tldr-always"
+ln -s "$tmp/victim" "$CLAUDE_PROJECT_DIR/.claude/.tldr-always"
+sh "$script" set project tight >/dev/null 2>&1
+check "symlinked flag: write is refused" has "1" "$?"
+check "symlinked flag: target file is not overwritten" has "keep" "$(cat "$tmp/victim")"
+
 [ "$failures" -eq 0 ] && echo "all passed" || { echo "$failures failed"; exit 1; }
