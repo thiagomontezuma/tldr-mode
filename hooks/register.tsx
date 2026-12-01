@@ -2,7 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { Register } from 'claude-code'
 
 import type { Status } from '../types'
-import { OFF, afterPrompt, afterSavedScope, detail, fromFlag } from './status'
+import { OFF, afterPrompt, afterSavedScope, afterSkill, detail, fromFlag } from './status'
 
 const NAME = 'tldr-mode'
 const ON_ICON = '✔' // heavy check mark
@@ -45,7 +45,7 @@ export const register: Register = (on, options) => {
 
   on('skill.prompt', async ($, e, next) => {
     if (e.skill === 'tldr' || e.skill === `${$.plugin.name}:tldr`) {
-      await update($, status, was => ({ ...was, isOn: true }))
+      await update($, status, was => afterSkill(was, e.text))
     }
     return next(e)
   })

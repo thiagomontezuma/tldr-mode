@@ -1,5 +1,5 @@
 import { expect, test } from 'claude-code/testing'
-import { OFF, afterPrompt, afterSavedScope, detail, fromFlag } from './status'
+import { OFF, afterPrompt, afterSavedScope, afterSkill, detail, fromFlag } from './status'
 
 const ON = { isOn: true, level: 'tight', scope: '' }
 
@@ -21,6 +21,14 @@ test('the off phrases turn it off and a level next to tldr changes the level', a
   expect(afterPrompt(ON, 'Normal mode please').isOn).toEqual(false)
   expect(afterPrompt(ON, '/tldr-mode:tldr ultra').level).toEqual('ultra')
   expect(afterPrompt(ON, 'make the ultra build faster')).toEqual(ON)
+})
+
+test('invoking the skill turns it on, unless the arguments say off', async () => {
+  const body = '# TLDR\n\nTurn off only on "stop tldr".\n'
+  expect(afterSkill(OFF, body).isOn).toEqual(true)
+  expect(afterSkill(OFF, `${body}\nARGUMENTS: ultra`)).toEqual({ isOn: true, level: 'ultra', scope: '' })
+  expect(afterSkill(ON, `${body}\nARGUMENTS: turn off`).isOn).toEqual(false)
+  expect(afterPrompt(ON, '/tldr-mode:tldr turn off').isOn).toEqual(false)
 })
 
 test('a saved scope updates the level and the scope', async () => {
