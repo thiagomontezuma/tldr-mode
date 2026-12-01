@@ -50,6 +50,20 @@ Add a level to pick one, for example `/tldr ultra`. It stays on for the rest of 
 
 Turn it off with `stop tldr` or `normal mode`.
 
+## Always on (Claude Code plugin only)
+
+The first time you turn tldr on, Claude also asks where it should stay on:
+
+- **This machine**: every session, in every project.
+- **This project**: every session in the current project.
+- **This session only**: nothing is saved, and you are not asked again.
+
+Your answer is stored as a one-word file: `~/.claude/.tldr-always` for the machine, `.claude/.tldr-always` inside a project. A session-start hook reads it and turns tldr on before your first prompt. A project setting wins over the machine setting.
+
+To change it later, tell Claude "turn tldr always-on off" or "keep tldr on for this machine", or delete the file.
+
+The hook needs `sh` (macOS, Linux, or Git Bash on Windows). The bare skill has no hook and works as before.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

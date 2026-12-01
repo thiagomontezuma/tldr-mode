@@ -1,0 +1,89 @@
+#!/usr/bin/env sh
+# tldr always-on, opt-in. The skill itself (skills/tldr/SKILL.md) is not changed.
+#
+#   tldr-scope.sh start                              SessionStart hook: prints context for Claude
+#   tldr-scope.sh set machine|project [lite|tight|ultra]   keep tldr on for every session there
+#   tldr-scope.sh set session                        no always-on, and do not ask again
+#   tldr-scope.sh off                                same as "set session"
+#
+# ponytail: sh only (macOS, Linux, Git Bash on Windows). Add a Node or PowerShell
+# twin if native Windows shells need to be supported.
+
+flag_name=.tldr-always
+machine_flag="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/$flag_name"
+project_flag="${CLAUDE_PROJECT_DIR:-$PWD}/.claude/$flag_name"
+self="$(cd -- "$(dirname -- "$0")" && pwd)/$(basename -- "$0")"
+skill="$(dirname -- "$self")/../skills/tldr/SKILL.md"
+
+# A flag holds one word. A project flag can come from a cloned repo, so its
+# content is only ever compared against known words and never printed.
+read_flag() {
+  [ -f "$1" ] && head -c 16 "$1" | tr -d '[:space:]'
+}
+
+is_level() {
+  case "$1" in
+    lite|tight|ultra) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+start() {
+  project_value=$(read_flag "$project_flag")
+  machine_value=$(read_flag "$machine_flag")
+
+  if is_level "$project_value"; then
+    level=$project_value
+    scope=project
+  elif is_level "$machine_value"; then
+    level=$machine_value
+    scope=machine
+  elif [ "$machine_value" = session ]; then
+    printf 'tldr plugin: always-on is off by the user'"'"'s choice. Do not ask about it. Only if the user asks to keep tldr on for every session, run: sh "%s" set machine|project <lite|tight|ultra>\n' "$self"
+    return 0
+  else
+    printf 'tldr plugin: say nothing about this unless the user turns the tldr skill on in this session. If they do, then after the level question ask once where tldr should stay on: (1) every session on this machine, (2) every session in this project, (3) this session only. Use an interactive choice tool if one is available. Then run: sh "%s" set <machine|project|session> <lite|tight|ultra>\n' "$self"
+    return 0
+  fi
+
+  [ -f "$skill" ] || return 0
+  printf 'TLDR MODE IS ON at level %s for this whole session (always-on, scope: %s). Do not ask which level or scope. "stop tldr" turns it off for this session. If the user asks to turn always-on off, run: sh "%s" off. If they change the level and want it kept, run: sh "%s" set %s <level>\n\n' \
+    "$level" "$scope" "$self" "$self" "$scope"
+  cat "$skill"
+}
+
+save() {
+  scope=$1
+  level=${2:-tight}
+  case "$scope" in
+    machine) target=$machine_flag ;;
+    project) target=$project_flag ;;
+    session)
+      rm -f "$project_flag"
+      target=$machine_flag
+      level=session
+      ;;
+    *)
+      echo "usage: tldr-scope.sh set machine|project|session [lite|tight|ultra]" >&2
+      return 2
+      ;;
+  esac
+  if [ "$level" != session ] && ! is_level "$level"; then
+    echo "level must be lite, tight or ultra" >&2
+    return 2
+  fi
+  mkdir -p "$(dirname -- "$target")" || return 1
+  printf '%s\n' "$level" > "$target" || return 1
+  echo "tldr: saved \"$level\" to $target"
+}
+
+case "$1" in
+  # A hook must never block session start, so "start" always exits 0.
+  start) start; exit 0 ;;
+  set) save "$2" "$3" ;;
+  off) save session ;;
+  *)
+    echo "usage: tldr-scope.sh start | set <scope> [level] | off" >&2
+    exit 2
+    ;;
+esac
