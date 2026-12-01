@@ -68,7 +68,7 @@ The hook needs `sh` (macOS, Linux, or Git Bash on Windows). The bare skill has n
 
 ## Indicator (optional, Claude Code plugin only)
 
-Off by default. Turn on **Show the tldr indicator under the prompt** when installing the plugin, or later in `/config`. The line under the prompt that shows Claude Code's own modes then also shows, to their right, one of:
+Off by default. Turn on **Show the tldr indicator under the prompt** when installing the plugin, or later in `/config`. A row under the prompt, directly beneath the line that shows Claude Code's own modes, then shows one of:
 
 - a yellow warning sign and `tldr-mode off`
 - a green check mark and `tldr-mode tight`: on for this session

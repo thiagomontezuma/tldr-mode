@@ -9,9 +9,9 @@ const ON_ICON = '✔' // heavy check mark
 const OFF_ICON = '⚠️' // warning sign, wide form
 const ON_COLOR = 'success'
 const OFF_COLOR = 'warning'
-// Blank columns between the engine's hint and ours. A gap, not a dot: when the
-// window is narrow our part wraps whole to the next row, and a gap leaves no
-// stray separator at the end of one row or the start of the next.
+// Blank columns between the engine's hint and ours if they ever share a row.
+// Today the engine's hint fills its row, so ours wraps beneath and this gap
+// does not show.
 const GAP_COLUMNS = 3
 
 const status = atom({ plugin: 'tldr-mode', key: 'status' } as const, OFF)
@@ -34,7 +34,7 @@ const savedAlwaysOn = async ($: Runner, cwd: string): Promise<Status> => {
   }
 }
 
-// Optional entry on the prompt's hint line: a green check with the level and saved scope
+// Optional row under the prompt's hint line: a green check with the level and saved scope
 // when tldr is on, a yellow warning with "off" when it is not.
 // Off unless the user turns on the plugin's "showStatus" option.
 export const register: Register = (on, options) => {
@@ -68,7 +68,8 @@ export const register: Register = (on, options) => {
   })
 
   // The hint line under the prompt holds the engine's mode labels ("auto mode
-  // on"). Keep that line as the engine draws it and add ours to its right.
+  // on"). Keep that line as the engine draws it. It fills the whole row, so
+  // ours always wraps to the row beneath it, lined up with its start.
   on('ui.render', { component: 'PromptHint' }, async ($, e, next) => {
     const hintLine = await next(e)
     const now = await read($, status)
