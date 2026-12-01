@@ -5,6 +5,7 @@
 #   tldr-scope.sh set machine|project [lite|tight|ultra]   keep tldr on for every session there
 #   tldr-scope.sh set session                        no always-on, and do not ask again
 #   tldr-scope.sh off                                same as "set session"
+#   tldr-scope.sh status                             prints "<level> <scope>" or "off"
 #
 # ponytail: sh only (macOS, Linux, Git Bash on Windows). Add a Node or PowerShell
 # twin if native Windows shells need to be supported.
@@ -28,21 +29,37 @@ is_level() {
   esac
 }
 
-start() {
+# Sets $level and $scope from the flags. Returns 1 when always-on is not set.
+resolve() {
   project_value=$(read_flag "$project_flag")
   machine_value=$(read_flag "$machine_flag")
-
   if is_level "$project_value"; then
     level=$project_value
     scope=project
   elif is_level "$machine_value"; then
     level=$machine_value
     scope=machine
-  elif [ "$machine_value" = session ]; then
-    printf 'tldr plugin: always-on is off by the user'"'"'s choice. Do not ask about it. Only if the user asks to keep tldr on for every session, run: sh "%s" set machine|project <lite|tight|ultra>\n' "$self"
-    return 0
   else
-    printf 'tldr plugin: say nothing about this unless the user turns the tldr skill on in this session. If they do, then after the level question ask once where tldr should stay on: (1) every session on this machine, (2) every session in this project, (3) this session only. Use an interactive choice tool if one is available. Then run: sh "%s" set <machine|project|session> <lite|tight|ultra>\n' "$self"
+    return 1
+  fi
+}
+
+# One line for the status line module: "<level> <scope>" or "off".
+status() {
+  if resolve; then
+    echo "$level $scope"
+  else
+    echo off
+  fi
+}
+
+start() {
+  if ! resolve; then
+    if [ "$machine_value" = session ]; then
+      printf 'tldr plugin: always-on is off by the user'"'"'s choice. Do not ask about it. Only if the user asks to keep tldr on for every session, run: sh "%s" set machine|project <lite|tight|ultra>\n' "$self"
+    else
+      printf 'tldr plugin: say nothing about this unless the user turns the tldr skill on in this session. If they do, then after the level question ask once where tldr should stay on: (1) every session on this machine, (2) every session in this project, (3) this session only. Use an interactive choice tool if one is available. Then run: sh "%s" set <machine|project|session> <lite|tight|ultra>\n' "$self"
+    fi
     return 0
   fi
 
@@ -93,6 +110,7 @@ save() {
 case "$1" in
   # A hook must never block session start, so "start" always exits 0.
   start) start; exit 0 ;;
+  status) status ;;
   set) save "$2" "$3" ;;
   off) save session ;;
   *)

@@ -33,7 +33,10 @@ out=$(sh "$script" start)
 check "machine flag: on at saved level" has "TLDR MODE IS ON at level ultra" "$out"
 check "machine flag: skill body injected" has "# TLDR" "$out"
 
+check "status: machine flag" has "ultra machine" "$(sh "$script" status)"
+
 sh "$script" set project lite >/dev/null
+check "status: project flag wins" has "lite project" "$(sh "$script" status)"
 out=$(sh "$script" start)
 check "project flag wins over machine" has "at level lite for this whole session (always-on, scope: project)" "$out"
 
@@ -47,6 +50,7 @@ sh "$script" off >/dev/null
 out=$(sh "$script" start)
 check "off: skill not injected" lacks "TLDR MODE IS ON" "$out"
 check "off: does not ask again" lacks "ask once" "$out"
+check "status: off" has "off" "$(sh "$script" status)"
 check "off: project flag removed" lacks ".tldr-always" "$(ls -A "$CLAUDE_PROJECT_DIR/.claude")"
 
 rm -f "$CLAUDE_CONFIG_DIR/.tldr-always"
