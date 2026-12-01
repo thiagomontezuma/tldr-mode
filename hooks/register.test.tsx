@@ -33,7 +33,8 @@ test('always-on saved: the row shows the check, the level and the scope', SHOWN,
   await $.session.start(START)
   const ui = await $.ui.mount(ROW)
 
-  expect((await ui.find({ type: 'Text', text: /ultra/ }))?.text).toBe('ultra (machine)')  expect(await ui.find({ type: 'Text', text: /✔/ })).toBeDefined()
+  expect((await ui.find({ type: 'Text', text: /ultra/ }))?.text).toBe('ultra (machine)')
+  expect(await ui.find({ type: 'Text', text: /✔/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /⚠/ })).toBeUndefined()
   await ui.unmount()
 })
