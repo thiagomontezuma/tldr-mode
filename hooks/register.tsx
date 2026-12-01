@@ -9,7 +9,10 @@ const ON_ICON = '✔' // heavy check mark
 const OFF_ICON = '⚠️' // warning sign, wide form
 const ON_COLOR = 'success'
 const OFF_COLOR = 'warning'
-const SEPARATOR = '  ·  ' // middle dot between the engine's hint and ours
+// Blank columns between the engine's hint and ours. A gap, not a dot: when the
+// window is narrow our part wraps whole to the next row, and a gap leaves no
+// stray separator at the end of one row or the start of the next.
+const GAP_COLUMNS = 3
 
 const status = atom({ plugin: 'tldr-mode', key: 'status' } as const, OFF)
 
@@ -73,12 +76,13 @@ export const register: Register = (on, options) => {
     const color = now.isOn ? ON_COLOR : OFF_COLOR
 
     return (
-      <Box flexDirection="row">
+      <Box flexDirection="row" flexWrap="wrap" columnGap={GAP_COLUMNS}>
         {hintLine}
-        <Text dimColor>{SEPARATOR}</Text>
-        <Text color={color}>{now.isOn ? ON_ICON : OFF_ICON} </Text>
-        <Text>{NAME} </Text>
-        <Text color={color}>{detail(now)}</Text>
+        <Box flexShrink={0}>
+          <Text color={color}>{now.isOn ? ON_ICON : OFF_ICON} </Text>
+          <Text>{NAME} </Text>
+          <Text color={color}>{detail(now)}</Text>
+        </Box>
       </Box>
     )
   })
