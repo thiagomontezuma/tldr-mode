@@ -11,9 +11,10 @@ const ON_COLOR = 'success'
 const OFF_COLOR = 'warning'
 // A terminal spaces in whole rows: 0 puts the row right under the hint line,
 // 1 leaves one blank row between them.
-const ROWS_BELOW_HINT = 0
-// Columns the engine indents its own hint line by, so the two rows line up.
-const HINT_INDENT = 2
+const ROWS_BELOW_HINT = 1
+// The engine already indents everything drawn at this site, so adding none
+// here lines the row up with the start of its own hint line.
+const HINT_INDENT = 0
 
 const status = atom({ plugin: 'tldr-mode', key: 'status' } as const, OFF)
 
