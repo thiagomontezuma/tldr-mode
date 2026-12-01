@@ -9,12 +9,7 @@ const ON_ICON = '✔' // heavy check mark
 const OFF_ICON = '⚠️' // warning sign, wide form
 const ON_COLOR = 'success'
 const OFF_COLOR = 'warning'
-// A terminal spaces in whole rows: 0 puts the row right under the hint line,
-// 1 leaves one blank row between them.
-const ROWS_BELOW_HINT = 1
-// The engine already indents everything drawn at this site, so adding none
-// here lines the row up with the start of its own hint line.
-const HINT_INDENT = 0
+const SEPARATOR = '  ·  ' // middle dot between the engine's hint and ours
 
 const status = atom({ plugin: 'tldr-mode', key: 'status' } as const, OFF)
 
@@ -36,7 +31,7 @@ const savedAlwaysOn = async ($: Runner, cwd: string): Promise<Status> => {
   }
 }
 
-// Optional row under the prompt's hint line: a green check with the level and saved scope
+// Optional entry on the prompt's hint line: a green check with the level and saved scope
 // when tldr is on, a yellow warning with "off" when it is not.
 // Off unless the user turns on the plugin's "showStatus" option.
 export const register: Register = (on, options) => {
@@ -70,7 +65,7 @@ export const register: Register = (on, options) => {
   })
 
   // The hint line under the prompt holds the engine's mode labels ("auto mode
-  // on"). Keep that line as the engine draws it and add our row beneath it.
+  // on"). Keep that line as the engine draws it and add ours to its right.
   on('ui.render', { component: 'PromptHint' }, async ($, e, next) => {
     const hintLine = await next(e)
     const now = await read($, status)
@@ -78,13 +73,12 @@ export const register: Register = (on, options) => {
     const color = now.isOn ? ON_COLOR : OFF_COLOR
 
     return (
-      <Box flexDirection="column">
+      <Box flexDirection="row">
         {hintLine}
-        <Box marginTop={ROWS_BELOW_HINT} paddingLeft={HINT_INDENT}>
-          <Text color={color}>{now.isOn ? ON_ICON : OFF_ICON} </Text>
-          <Text>{NAME} </Text>
-          <Text color={color}>{detail(now)}</Text>
-        </Box>
+        <Text dimColor>{SEPARATOR}</Text>
+        <Text color={color}>{now.isOn ? ON_ICON : OFF_ICON} </Text>
+        <Text>{NAME} </Text>
+        <Text color={color}>{detail(now)}</Text>
       </Box>
     )
   })
