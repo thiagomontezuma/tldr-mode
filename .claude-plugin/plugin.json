@@ -12,7 +12,7 @@
   "userConfig": {
     "showStatus": {
       "type": "boolean",
-      "title": "Show the tldr indicator above the prompt",
+      "title": "Show the tldr indicator under the prompt",
       "description": "Show whether tldr is on, its level, and where it is saved (machine or project).",
       "default": false
     }

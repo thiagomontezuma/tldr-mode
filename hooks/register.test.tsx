@@ -2,9 +2,9 @@ import { expect, test } from 'claude-code/testing'
 
 const ROW = {
   plugin: 'tldr-mode',
-  component: 'AbovePrompt',
+  component: 'PromptHint',
   surface: 'terminal',
-  props: { hasSurvey: false, isCollapsed: false, isWorking: false },
+  props: { isDraft: false, isWorking: false, hint: 'auto mode on' },
 } as const
 const SHOWN = { options: { showStatus: true } }
 const START = { cwd: '/', surface: 'terminal', isInteractive: true } as const
@@ -33,8 +33,7 @@ test('always-on saved: the row shows the check, the level and the scope', SHOWN,
   await $.session.start(START)
   const ui = await $.ui.mount(ROW)
 
-  expect((await ui.find({ type: 'Text', text: /ultra/ }))?.text).toBe('ultra (machine)')
-  expect(await ui.find({ type: 'Text', text: /✔/ })).toBeDefined()
+  expect((await ui.find({ type: 'Text', text: /ultra/ }))?.text).toBe('ultra (machine)')  expect(await ui.find({ type: 'Text', text: /✔/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /⚠/ })).toBeUndefined()
   await ui.unmount()
 })

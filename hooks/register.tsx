@@ -9,6 +9,11 @@ const ON_ICON = '✔' // heavy check mark
 const OFF_ICON = '⚠️' // warning sign, wide form
 const ON_COLOR = 'success'
 const OFF_COLOR = 'warning'
+// A terminal spaces in whole rows: 0 puts the row right under the hint line,
+// 1 leaves one blank row between them.
+const ROWS_BELOW_HINT = 0
+// Columns the engine indents its own hint line by, so the two rows line up.
+const HINT_INDENT = 2
 
 const status = atom({ plugin: 'tldr-mode', key: 'status' } as const, OFF)
 
@@ -30,7 +35,7 @@ const savedAlwaysOn = async ($: Runner, cwd: string): Promise<Status> => {
   }
 }
 
-// Optional row above the prompt: a green check with the level and saved scope
+// Optional row under the prompt's hint line: a green check with the level and saved scope
 // when tldr is on, a yellow warning with "off" when it is not.
 // Off unless the user turns on the plugin's "showStatus" option.
 export const register: Register = (on, options) => {
@@ -63,18 +68,22 @@ export const register: Register = (on, options) => {
     return ran
   })
 
-  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    if (e.props.hasSurvey) return next(e)
-
+  // The hint line under the prompt holds the engine's mode labels ("auto mode
+  // on"). Keep that line as the engine draws it and add our row beneath it.
+  on('ui.render', { component: 'PromptHint' }, async ($, e, next) => {
+    const hintLine = await next(e)
     const now = await read($, status)
     const { Box, Text } = $.ui.resolve(e)
     const color = now.isOn ? ON_COLOR : OFF_COLOR
 
     return (
-      <Box>
-        <Text color={color}>{now.isOn ? ON_ICON : OFF_ICON} </Text>
-        <Text>{NAME} </Text>
-        <Text color={color}>{detail(now)}</Text>
+      <Box flexDirection="column">
+        {hintLine}
+        <Box marginTop={ROWS_BELOW_HINT} paddingLeft={HINT_INDENT}>
+          <Text color={color}>{now.isOn ? ON_ICON : OFF_ICON} </Text>
+          <Text>{NAME} </Text>
+          <Text color={color}>{detail(now)}</Text>
+        </Box>
       </Box>
     )
   })
