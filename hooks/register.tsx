@@ -9,10 +9,6 @@ const ON_ICON = '✔' // heavy check mark
 const OFF_ICON = '⚠️' // warning sign, wide form
 const ON_COLOR = 'success'
 const OFF_COLOR = 'warning'
-// Blank columns between the engine's hint and ours if they ever share a row.
-// Today the engine's hint fills its row, so ours wraps beneath and this gap
-// does not show.
-const GAP_COLUMNS = 3
 
 const status = atom({ plugin: 'tldr-mode', key: 'status' } as const, OFF)
 
@@ -68,8 +64,8 @@ export const register: Register = (on, options) => {
   })
 
   // The hint line under the prompt holds the engine's mode labels ("auto mode
-  // on"). Keep that line as the engine draws it. It fills the whole row, so
-  // ours always wraps to the row beneath it, lined up with its start.
+  // on"). Keep that line as the engine draws it, and draw ours on the row
+  // beneath it. That line fills its whole row, so nothing fits beside it.
   on('ui.render', { component: 'PromptHint' }, async ($, e, next) => {
     const hintLine = await next(e)
     const now = await read($, status)
@@ -77,9 +73,9 @@ export const register: Register = (on, options) => {
     const color = now.isOn ? ON_COLOR : OFF_COLOR
 
     return (
-      <Box flexDirection="row" flexWrap="wrap" columnGap={GAP_COLUMNS}>
+      <Box flexDirection="column">
         {hintLine}
-        <Box flexShrink={0}>
+        <Box>
           <Text color={color}>{now.isOn ? ON_ICON : OFF_ICON} </Text>
           <Text>{NAME} </Text>
           <Text color={color}>{detail(now)}</Text>

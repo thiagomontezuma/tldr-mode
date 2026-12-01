@@ -78,6 +78,15 @@ It follows the skill being turned on, "stop tldr" and "normal mode", a level typ
 
 This part uses Claude Code's mod API, which is early access and can change between releases.
 
+## Editing the skill
+
+`tldr.skill` is a zip of `skills/tldr/SKILL.md`. After changing the skill, rebuild it:
+
+```
+sh scripts/build-skill.sh           # rebuild tldr.skill
+sh scripts/build-skill.sh --check   # fails if tldr.skill is out of date
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
