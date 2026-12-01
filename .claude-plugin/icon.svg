@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <rect width="1024" height="1024" fill="#12161c"/>
-  <text x="512" y="430" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="300" letter-spacing="-6" fill="#f2f4f7">tl;dr</text>
-  <text x="512" y="572" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="300" font-size="100" letter-spacing="28" fill="#8b96a5">mode</text>
-  <path d="M378 734 L476 826 L660 636" fill="none" stroke="#3fb950" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="512" y="545" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="330" letter-spacing="-8" fill="#f2f4f7">tl<tspan fill="#3fb950">;</tspan>dr</text>
+  <text x="512" y="700" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="300" font-size="112" letter-spacing="30" fill="#8b96a5">mode</text>
 </svg>
