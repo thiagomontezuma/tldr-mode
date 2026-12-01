@@ -1,1 +1,4 @@
 CLAUDE.md
+.claude/
+tsconfig.json
+.DS_Store
