@@ -58,7 +58,7 @@ start() {
     if [ "$machine_value" = session ]; then
       printf 'tldr plugin: always-on is off by the user'"'"'s choice. Do not ask about it. Only if the user asks to keep tldr on for every session, run: sh "%s" set machine|project <lite|tight|ultra>\n' "$self"
     else
-      printf 'tldr plugin: say nothing about this unless the user turns the tldr skill on in this session. If they do, then after the level question ask once where tldr should stay on: (1) every session on this machine, (2) every session in this project, (3) this session only. Use an interactive choice tool if one is available. Then run: sh "%s" set <machine|project|session> <lite|tight|ultra>\n' "$self"
+      printf 'tldr plugin: say nothing about this unless the user turns the tldr skill on in this session. If they do, ask two things together, even when a level is already remembered (then offer the remembered level first): which level (lite, tight or ultra), and ask once where tldr should stay on: (1) every session on this machine, (2) every session in this project, (3) this session only. Use an interactive choice tool if one is available. Then run: sh "%s" set <machine|project|session> <lite|tight|ultra>\n' "$self"
     fi
     return 0
   fi

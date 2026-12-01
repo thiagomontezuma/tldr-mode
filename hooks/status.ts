@@ -1,13 +1,7 @@
-// Pure rules for the optional status line entry: text in, new status out.
-// The engine wiring is in register.ts.
+// Pure rules for the optional indicator: text in, new status out.
+// The engine wiring is in register.tsx.
 
-export type Status = {
-  readonly isOn: boolean
-  /** lite, tight or ultra; empty when not known yet. */
-  readonly level: string
-  /** machine or project when always-on is saved; empty for this session only. */
-  readonly scope: string
-}
+import type { Status } from '../types'
 
 export const OFF: Status = { isOn: false, level: '', scope: '' }
 
@@ -20,10 +14,11 @@ const SAVED = new RegExp(
 )
 const FLAG = new RegExp(`^(${LEVELS}) (machine|project)$`)
 
-export const label = (status: Status): string => {
-  if (!status.isOn) return 'tldr off'
+/** The words after the plugin's name: "off", "on", "tight", "ultra (machine)". */
+export const detail = (status: Status): string => {
+  if (!status.isOn) return 'off'
   const scope = status.scope ? ` (${status.scope})` : ''
-  return `tldr ${status.level || 'on'}${scope}`
+  return `${status.level || 'on'}${scope}`
 }
 
 /** Reads what `tldr-scope.sh status` printed: "<level> <scope>" or "off". */

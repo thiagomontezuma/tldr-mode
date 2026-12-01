@@ -1,13 +1,13 @@
 import { expect, test } from 'claude-code/testing'
-import { OFF, afterPrompt, afterSavedScope, fromFlag, label } from './status'
+import { OFF, afterPrompt, afterSavedScope, detail, fromFlag } from './status'
 
 const ON = { isOn: true, level: 'tight', scope: '' }
 
-test('label names the level and the saved scope', async () => {
-  expect(label(OFF)).toEqual('tldr off')
-  expect(label({ isOn: true, level: '', scope: '' })).toEqual('tldr on')
-  expect(label(ON)).toEqual('tldr tight')
-  expect(label({ isOn: true, level: 'ultra', scope: 'machine' })).toEqual('tldr ultra (machine)')
+test('detail names the level and the saved scope', async () => {
+  expect(detail(OFF)).toEqual('off')
+  expect(detail({ isOn: true, level: '', scope: '' })).toEqual('on')
+  expect(detail(ON)).toEqual('tight')
+  expect(detail({ isOn: true, level: 'ultra', scope: 'machine' })).toEqual('ultra (machine)')
 })
 
 test('the flag script output becomes a status', async () => {

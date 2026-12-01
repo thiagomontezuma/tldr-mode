@@ -8,10 +8,11 @@
   "homepage": "https://github.com/thiagomontezuma/tldr-mode",
   "repository": "https://github.com/thiagomontezuma/tldr-mode",
   "license": "MIT",
+  "types": "./types/index.d.ts",
   "userConfig": {
     "showStatus": {
       "type": "boolean",
-      "title": "Show tldr in the status line",
+      "title": "Show the tldr indicator above the prompt",
       "description": "Show whether tldr is on, its level, and where it is saved (machine or project).",
       "default": false
     }

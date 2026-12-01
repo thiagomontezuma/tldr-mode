@@ -66,13 +66,13 @@ Choosing the machine removes the current project's own setting. Other projects t
 
 The hook needs `sh` (macOS, Linux, or Git Bash on Windows). The bare skill has no hook and works as before.
 
-## Status line indicator (optional, Claude Code plugin only)
+## Indicator (optional, Claude Code plugin only)
 
-Off by default. Turn on **Show tldr in the status line** when installing the plugin, or later in `/config`. The status line then shows one of:
+Off by default. Turn on **Show the tldr indicator above the prompt** when installing the plugin, or later in `/config`. A row above the prompt then shows one of:
 
-- `tldr off`
-- `tldr tight`: on for this session
-- `tldr ultra (machine)`: always on, with where it is saved
+- a yellow warning sign and `tldr-mode off`
+- a green check mark and `tldr-mode tight`: on for this session
+- a green check mark and `tldr-mode ultra (machine)`: always on, with where it is saved
 
 It follows the skill being turned on, "stop tldr" and "normal mode", a level typed next to "tldr" (`/tldr-mode:tldr ultra`), and saved always-on settings. A level changed in looser wording, such as "a bit shorter", is not picked up.
 
