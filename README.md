@@ -15,8 +15,8 @@ The answer goes on the first line. Everything you would not act on is removed. O
 ### Claude Code (plugin)
 
 ```
-/plugin marketplace add thiagomontezuma/tldr
-/plugin install tldr@tldr
+/plugin marketplace add thiagomontezuma/tldr-mode
+/plugin install tldr-mode@tldr-mode
 ```
 
 ### Any agent that supports skills
@@ -24,15 +24,15 @@ The answer goes on the first line. Everything you would not act on is removed. O
 The skill is a single file, `skills/tldr/SKILL.md`, with no dependencies.
 
 ```
-npx skills add thiagomontezuma/tldr
+npx skills add thiagomontezuma/tldr-mode
 ```
 
 Or copy the folder by hand into your agent's skills directory:
 
 ```
-git clone https://github.com/thiagomontezuma/tldr
-cp -R tldr/skills/tldr ~/.claude/skills/     # Claude Code
-cp -R tldr/skills/tldr ~/.agents/skills/     # agents that read ~/.agents/skills
+git clone https://github.com/thiagomontezuma/tldr-mode
+cp -R tldr-mode/skills/tldr ~/.claude/skills/     # Claude Code
+cp -R tldr-mode/skills/tldr ~/.agents/skills/     # agents that read ~/.agents/skills
 ```
 
 ### claude.ai
@@ -43,7 +43,7 @@ Download `tldr.skill` and upload it under Settings > Capabilities > Skills.
 
 Turn it on by saying `tldr`, `be brief`, `short answer` or `get to the point`, or with the slash command:
 
-- installed as a plugin: `/tldr:tldr`
+- installed as a plugin: `/tldr-mode:tldr`
 - installed as a bare skill: `/tldr`
 
 Add a level to pick one, for example `/tldr ultra`. It stays on for the rest of the conversation.
