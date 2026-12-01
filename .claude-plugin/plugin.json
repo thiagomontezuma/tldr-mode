@@ -1,0 +1,12 @@
+{
+  "name": "tldr",
+  "description": "Minimal, straight-to-the-point reply mode: answer first, nothing the reader would not act on, three levels (lite, tight, ultra).",
+  "author": {
+    "name": "Thiago Montezuma",
+    "url": "https://github.com/thiagomontezuma"
+  },
+  "homepage": "https://github.com/thiagomontezuma/tldr",
+  "repository": "https://github.com/thiagomontezuma/tldr",
+  "license": "MIT",
+  "keywords": ["tldr", "brevity", "concise", "output-style", "skill"]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "tldr",
+  "description": "Minimal, straight-to-the-point reply mode for Claude Code.",
+  "owner": {
+    "name": "Thiago Montezuma"
+  },
+  "plugins": [
+    {
+      "name": "tldr",
+      "description": "Answer-first replies in a few lines, with three levels (lite, tight, ultra).",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
