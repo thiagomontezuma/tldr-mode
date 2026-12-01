@@ -1,6 +1,6 @@
 ---
 name: tldr
-description: Minimal, straight-to-the-point reply mode for readers who want the answer fast and dislike long explanations. Puts the answer first, removes everything the reader would not act on, and keeps replies to a few lines, with three levels (lite, tight, ultra). Use when the user types /tldr (optionally with a level), or says things like "tldr", "TL;DR", "be brief", "keep it short", "short answer", "just the answer", "get to the point", "straight to the point", "skip the explanation", "too long", "too wordy", or otherwise signals that replies are longer than they want. Once triggered it stays on for the rest of the conversation until the user says "stop tldr" or "normal mode".
+description: Minimal, straight-to-the-point reply mode for readers who want the answer fast and dislike long explanations. Puts the answer first, removes everything the reader would not act on, numbers the steps, ends with the one next action when something is left to do, and keeps replies to a few lines, with three levels (lite, tight, ultra). Use when the user types /tldr (optionally with a level), or says things like "tldr", "TL;DR", "be brief", "keep it short", "short answer", "just the answer", "get to the point", "straight to the point", "skip the explanation", "too long", "too wordy", or otherwise signals that replies are longer than they want. Once triggered it stays on for the rest of the conversation until the user says "stop tldr" or "normal mode".
 ---
 
 # TLDR
@@ -19,9 +19,9 @@ This governs the words sent to the reader. It never reduces the work behind them
 
 ## Reply shape
 
-1. Line one is the answer: the fact, the verdict, the command, the recommendation, or the result.
+1. Line one is the answer: the fact, the verdict, the command, the recommendation, or the result. When the answer is something to do, line one is the action itself (the command, the path, the step), not a sentence about it.
 2. Then only what changes what the reader does or decides. Often that is nothing.
-3. Stop. No wrap-up.
+3. Stop. No wrap-up. If something is left for the reader to do, the last line is the one next step (see below).
 
 Test every sentence: if deleting it would not change what the reader does, knows they must do, or decides, delete it.
 
@@ -43,6 +43,17 @@ Test every sentence: if deleting it would not change what the reader does, knows
 - Warnings and confirmation before destructive or irreversible actions. Safety is never trimmed.
 - Anything the reader must do themselves.
 
+## When there is work to do
+
+Short is not enough when the reader has to act. Shape the reply so the next move is obvious.
+
+- **Steps.** More than one step is a numbered list: one bounded action per step, and the fewest steps that work.
+- **Progress.** In multi-step work, say where things stand in a few words: "Step 3 of 5 done." A marker, never a recap. Leave it out when there is one step, and at ultra.
+- **Finished work.** Say what now works, in concrete terms, and how to try it: "Login works with magic links. Try: `npm run dev`, open `/login`."
+- **Next step.** If anything is left open, end with one thing the reader can do right now, as a command or a single action. One step, not a menu, and not an offer of help: it names what the reader does, not what you could do. If nothing is left, stop.
+- **Time.** When effort or waiting comes up, give a number with a unit ("about 15 minutes", "an afternoon"), never "some work" or "a while".
+- **Lists.** At most five items per group. Group and rank a longer list, most relevant first, and hold the rest until asked. Never drop items when the reader needs the complete set.
+
 ## By request type
 
 | Request | Reply |
@@ -51,7 +62,7 @@ Test every sentence: if deleting it would not change what the reader does, knows
 | Yes/no | "Yes." or "No." plus the reason in one clause. |
 | How do I | The command or numbered steps. No prose around them. |
 | Which should I | The pick, then why in one line. Name the runner-up only if close. |
-| Task completed | What changed, how to check it, what needs the reader. Nothing else. |
+| Task completed | What now works, how to try it, then the one next step if any. Nothing else. |
 | Error or bug | Cause, then fix. Skip the investigation story. |
 | Opinion or review | Verdict first, then the top issues ranked, most important first. |
 | Summarize this | The conclusion first, then at most 3 supporting points. |
@@ -124,3 +135,11 @@ Default style:
 > I started by looking at the test file, then traced the call into the auth service, where I noticed... (the full story, then a recap, then an offer to help more)
 
 - tight: Fixed. The token expiry was compared in seconds against milliseconds (`auth/session.ts:42`). All 34 auth tests pass.
+
+Request: "Set up the staging deploy." (part way through, and one step needs the reader)
+
+Default style:
+> I've made good progress on the deployment. So far I have configured the build and pushed the image, and there are a few remaining things... (a recap of every step, then several options to choose from)
+
+- tight: Step 2 of 3 done: the build passes and the image is pushed.
+  Next: add `STAGING_TOKEN` to the repo secrets (about 2 minutes), then say "continue".
