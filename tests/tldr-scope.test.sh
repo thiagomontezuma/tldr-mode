@@ -37,6 +37,12 @@ sh "$script" set project lite >/dev/null
 out=$(sh "$script" start)
 check "project flag wins over machine" has "at level lite for this whole session (always-on, scope: project)" "$out"
 
+sh "$script" set machine tight >/dev/null
+out=$(sh "$script" start)
+check "switching project to machine applies in this project" has "at level tight for this whole session (always-on, scope: machine)" "$out"
+check "always-on session tells Claude how to change it" has "set <machine|project>" "$out"
+
+sh "$script" set project lite >/dev/null
 sh "$script" off >/dev/null
 out=$(sh "$script" start)
 check "off: skill not injected" lacks "TLDR MODE IS ON" "$out"

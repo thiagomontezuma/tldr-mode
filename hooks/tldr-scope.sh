@@ -47,8 +47,8 @@ start() {
   fi
 
   [ -f "$skill" ] || return 0
-  printf 'TLDR MODE IS ON at level %s for this whole session (always-on, scope: %s). Do not ask which level or scope. "stop tldr" turns it off for this session. If the user asks to turn always-on off, run: sh "%s" off. If they change the level and want it kept, run: sh "%s" set %s <level>\n\n' \
-    "$level" "$scope" "$self" "$self" "$scope"
+  printf 'TLDR MODE IS ON at level %s for this whole session (always-on, scope: %s). Do not ask which level or scope. "stop tldr" turns it off for this session. If the user asks, in any words, to change the saved level or where tldr stays on, run: sh "%s" set <machine|project> <lite|tight|ultra>. If they ask to turn always-on off, run: sh "%s" off\n\n' \
+    "$level" "$scope" "$self" "$self"
   cat "$skill"
 }
 
@@ -56,7 +56,12 @@ save() {
   scope=$1
   level=${2:-tight}
   case "$scope" in
-    machine) target=$machine_flag ;;
+    machine)
+      # The project flag wins over the machine flag, so drop it here or the
+      # new machine setting would not apply in the project it was chosen from.
+      rm -f "$project_flag"
+      target=$machine_flag
+      ;;
     project) target=$project_flag ;;
     session)
       rm -f "$project_flag"

@@ -60,7 +60,9 @@ The first time you turn tldr on, Claude also asks where it should stay on:
 
 Your answer is stored as a one-word file: `~/.claude/.tldr-always` for the machine, `.claude/.tldr-always` inside a project. A session-start hook reads it and turns tldr on before your first prompt. A project setting wins over the machine setting.
 
-To change it later, tell Claude "turn tldr always-on off" or "keep tldr on for this machine", or delete the file.
+To change it later, tell Claude in your own words: "use tldr ultra on this whole machine", "keep tldr tight in this project only", or "turn tldr always-on off". You can also delete the file.
+
+Choosing the machine removes the current project's own setting. Other projects that have their own setting keep it.
 
 The hook needs `sh` (macOS, Linux, or Git Bash on Windows). The bare skill has no hook and works as before.
 
